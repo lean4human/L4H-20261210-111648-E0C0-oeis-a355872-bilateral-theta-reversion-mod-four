@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb Z[[x]]$ be the formal power series with $A(0)=0$ satisfying",
+      "id": "series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$x=\\sum_{j\\in\\mathbb Z}(-x)^{j^2}A(x)^{(j-1)^2}.$$",
+      "id": "bilateral-equation",
+      "lean_fragment": "(∀ N : ℕ, coeff N (X : PowerSeries ℤ) =\n      ∑ j ∈ Finset.Icc (-(N : ℤ)) N,\n        coeff N ((-X : PowerSeries ℤ) ^ (j.natAbs ^ 2) * A ^ ((j - 1).natAbs ^ 2))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At degree $N\\ge 0$, only $-N\\le j\\le N$ need be summed, since outside this range the factor $(-x)^{j^2}$ has degree greater than $N$.",
+      "id": "coefficient-window",
+      "lean_fragment": "∑ j ∈ Finset.Icc (-(N : ℤ)) N,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)=[x^{4n-3}]A(x)$, the $n$th term of OEIS A355872.",
+      "id": "sequence-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → coeff (4 * n - 3) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)\\equiv 2\\pmod 4\\qquad(n\\ge 1).$$",
+      "id": "modulo-four",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → coeff (4 * n - 3) A % 4 = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95ac02ed0b765704dbe36b4176f97adb20cdc9fd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition encodes the bilateral series identity by finite coefficient sums in each nonnegative degree. It asks for the full congruence at every positive sequence index. The pinned TrureTuring uniqueness theorem transfers its modulo 4 theorem to any series satisfying the frozen hypotheses.",
+      "credit": "Paul D. Hanna posed the original conjecture in OEIS A355872, whose AUTHOR field dates the entry August 9, 2022. Dev D. Goyal’s signed November 1, 2026 update states the stronger modulo 16 result and links his proof note. TrureTuring contributors supply the cited Lean formalization at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The first conjecture in OEIS A355872 asks for a uniform residue modulo 4 among the coefficients at degrees 4n−3 of the bilateral theta reversion. It says that each of these coefficients has exactly one factor of 2.",
+      "statement": "Let $A(x)\\in\\mathbb Z[[x]]$ be the formal power series with $A(0)=0$ satisfying\n\n$$x=\\sum_{j\\in\\mathbb Z}(-x)^{j^2}A(x)^{(j-1)^2}.$$\n\nFor each positive integer $n$, let $a(n)=[x^{4n-3}]A(x)$, the $n$th term of OEIS A355872. Prove that\n\n$$a(n)\\equiv 2\\pmod 4\\qquad(n\\ge 1).$$",
+      "title": "Hanna’s modulo 4 conjecture for the bilateral theta reversion (OEIS A355872)"
+    },
+    "zh": {
+      "contribution": "冻结目标在每个非负次数上用有限系数和表达双边恒等式，并保留全部正下标。固定版本的 TrureTuring 唯一性定理把其模 4 定理转用于满足冻结假设的任意整数形式幂级数。",
+      "credit": "第一条猜想归 Paul D. Hanna，OEIS 条目 AUTHOR 栏署期 2022 年 8 月 9 日。Dev D. Goyal 在 2026 年 11 月 1 日的署名注记给出更强的模 16 结果并链接其证明札记。所引 Lean 形式化来自 TrureTuring 贡献者，固定提交为 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "OEIS A355872 第一条猜想询问双边 θ 级数反演中，次数为 4n−3 的系数是否在所有正整数 n 处模 4 都余 2。等价地，这些系数的 2 进赋值都等于 1。",
+      "statement": "设 $A(x)\\in\\mathbb Z[[x]]$ 是满足 $A(0)=0$ 和下列恒等式的形式幂级数。\n\n$$x=\\sum_{j\\in\\mathbb Z}(-x)^{j^2}A(x)^{(j-1)^2}.$$\n\n对每个正整数 $n$，令 $a(n)=[x^{4n-3}]A(x)$，即 OEIS A355872 的第 $n$ 项。证明\n\n$$a(n)\\equiv 2\\pmod 4\\qquad(n\\ge 1).$$",
+      "title": "Hanna 的双边 θ 级数反演模 4 猜想（OEIS A355872）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111648-E0C0-oeis-a355872-bilateral-theta-reversion-mod-four",
+  "review_scope": {
+    "boundary_cases": "Degree zero includes j equal to zero and gives the zero constant coefficient. The first positive index selects degree one, and natural subtraction agrees with 4n−3 throughout the permitted range.",
+    "correspondence": {
+      "conclusion": "The integer coefficient of degree 4n−3 has remainder 2 modulo 4 at every positive index.",
+      "correspondence": "The finite windows give the exact coefficients of the bilateral identity. Existence and uniqueness identify the universally quantified solutions of the defining premises with Hanna’s single series.",
+      "definitions": "The manuscript uses an integer formal power series, the displayed bilateral equation, and the coefficients in degrees 4n−3. These are represented by PowerSeries ℤ, coefficientwise finite sums, and coeff at that degree.",
+      "hypotheses": "The constant coefficient is zero and the defining series identity holds in every degree. The index n is at least one. The source expansion indexed from one forces zero constant term.",
+      "reviewer": "site-review-JEZoc1vOyEg54kG8-Pl1SSCBFaHB1wTGUygSEdgc14k",
+      "scope": "The first COMMENTS conjecture is the complete target. The second and third COMMENTS conjectures at archived lines 202 and 204 are distinct modulo 8 assertions. The later modulo 16 note is credited as a stronger solution.",
+      "source_statement": "OEIS A355872 COMMENTS first conjecture, archived HTML line 200, asserts residue 2 modulo 4 for every positive index. NAME line 131 and FORMULA lines 251 and 253 define the sequence and series."
+    },
+    "dependencies": "The faithful truncation follows from the monomial factor (−x)^j². The fixed Lean declaration hanna_conjecture and its definitions and uniqueness theorem give the available positive-direction citation.",
+    "domains": "A lies in ℤ[[x]], j is integral, N is a natural coefficient degree, and n is a positive sequence index. The modular arithmetic is integral.",
+    "nonvacuity": "At the pinned revision generating_equation exhibits a witness for both premises and generating_unique gives uniqueness. The index set contains n equal to one, with first coefficient 2 in the OEIS example.",
+    "preparer": "site-publication-95ac02ed0b765704dbe36b4176f97adb20cdc9fd",
+    "reviewer": "site-review-JEZoc1vOyEg54kG8-Pl1SSCBFaHB1wTGUygSEdgc14k",
+    "source_sha256": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e",
+    "target_digest": "f74feffe20e7e35318d05a0098c6f2d98ec55a1cf37ab306ec10d525ffa1bd73"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A355872, COMMENTS (%C), first conjecture, “Conjecture: a(n) == 2 (mod 4) for n >= 1.” The entry heading gives the bilateral identity and the opening FORMULA line gives the index $4n-3$.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the original conjecture in OEIS A355872. The entry’s November 1, 2026 update by Dev D. Goyal records a stronger modulo 16 formula and links his written proof note. TrureTuring proves the complete modulo 4 conjecture for all positive indices in D5.S1.Recurrence.Parity.BilateralThetaReversionModSixteen.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "95ac02ed0b765704dbe36b4176f97adb20cdc9fd",
+    "sha256": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e"
+  },
+  "source_digest": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e",
+  "sources": {
+    "README.md": {
+      "sha256": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Data.Int.Interval\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    (∀ N : ℕ, coeff N (X : PowerSeries ℤ) =\n      ∑ j ∈ Finset.Icc (-(N : ℤ)) N,\n        coeff N ((-X : PowerSeries ℤ) ^ (j.natAbs ^ 2) * A ^ ((j - 1).natAbs ^ 2))) →\n    ∀ n : ℕ, 1 ≤ n → coeff (4 * n - 3) A % 4 = 2\n",
+    "state": "preparing",
+    "target_digest": "f74feffe20e7e35318d05a0098c6f2d98ec55a1cf37ab306ec10d525ffa1bd73"
+  },
+  "target_id": "proposition"
+}
