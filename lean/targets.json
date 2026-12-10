@@ -24,6 +24,30 @@
           "value": "该猜想断言，由双边 θ 恒等式定义的数列在每个正下标处模 $4$ 都余 $2$。等价地，每个这样的系数恰含一个因子 $2$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero includes j equal to zero and gives the zero constant coefficient. The first positive index selects degree one, and natural subtraction agrees with 4n−3 throughout the permitted range.",
+        "correspondence": {
+          "conclusion": "The integer coefficient of degree 4n−3 has remainder 2 modulo 4 at every positive index.",
+          "correspondence": "The finite windows give the exact coefficients of the bilateral identity. Existence and uniqueness identify the universally quantified solutions of the defining premises with Hanna’s single series.",
+          "definitions": "The manuscript uses an integer formal power series, the displayed bilateral equation, and the coefficients in degrees 4n−3. These are represented by PowerSeries ℤ, coefficientwise finite sums, and coeff at that degree.",
+          "hypotheses": "The constant coefficient is zero and the defining series identity holds in every degree. The index n is at least one. The source expansion indexed from one forces zero constant term.",
+          "reviewer": "site-review-JEZoc1vOyEg54kG8-Pl1SSCBFaHB1wTGUygSEdgc14k",
+          "scope": "The first COMMENTS conjecture is the complete target. The second and third COMMENTS conjectures at archived lines 202 and 204 are distinct modulo 8 assertions. The later modulo 16 note is credited as a stronger solution.",
+          "source_statement": "OEIS A355872 COMMENTS first conjecture, archived HTML line 200, asserts residue 2 modulo 4 for every positive index. NAME line 131 and FORMULA lines 251 and 253 define the sequence and series."
+        },
+        "dependencies": "The faithful truncation follows from the monomial factor (−x)^j². The fixed Lean declaration hanna_conjecture and its definitions and uniqueness theorem give the available positive-direction citation.",
+        "domains": "A lies in ℤ[[x]], j is integral, N is a natural coefficient degree, and n is a positive sequence index. The modular arithmetic is integral.",
+        "evidence": {
+          "audit_sha256": "dc01f91cab15748a6924d7544b742102e73721d4fe0a8acd9ec405635867ea44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d26e941f70381b979758a10b704f3833ceb12e272e7df4ba9667a240b39d39e3"
+        },
+        "nonvacuity": "At the pinned revision generating_equation exhibits a witness for both premises and generating_unique gives uniqueness. The index set contains n equal to one, with first coefficient 2 in the OEIS example.",
+        "preparer": "site-publication-95ac02ed0b765704dbe36b4176f97adb20cdc9fd",
+        "reviewer": "site-review-JEZoc1vOyEg54kG8-Pl1SSCBFaHB1wTGUygSEdgc14k",
+        "source_sha256": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e",
+        "target_digest": "f74feffe20e7e35318d05a0098c6f2d98ec55a1cf37ab306ec10d525ffa1bd73"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "95ac02ed0b765704dbe36b4176f97adb20cdc9fd",
         "sha256": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f74feffe20e7e35318d05a0098c6f2d98ec55a1cf37ab306ec10d525ffa1bd73"
     }
   }

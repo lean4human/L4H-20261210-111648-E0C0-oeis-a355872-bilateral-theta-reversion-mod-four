@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the window contains only j equal to zero, and its term is A. This agrees with the separately stated zero constant term.",
+      "clause": "series",
+      "conclusion": "The coefficient congruence is asserted for every A satisfying the two premises. Uniqueness gives the same congruence for the single series named by OEIS.",
+      "definitions": "PowerSeries ℤ is the ordinary formal power series ring ℤ[[x]]. The constantCoeff map evaluates a series at x equal to zero.",
+      "dependencies": "The frozen source uses Mathlib PowerSeries and constantCoeff. The existing upstream existence and uniqueness statements justify the interpretation of the definite article.",
+      "hypotheses": "The zero constant term is the first implication premise. The per-degree bilateral equation is the second premise.",
+      "nonvacuity": "The fixed upstream generatingSeries satisfies both premises by generating_equation, and generating_unique identifies all such A with it.",
+      "quantifiers": "Lean universally binds A over integer formal power series and restricts the asserted congruence to the series satisfying both defining conditions.",
+      "scope_and_credit": "OEIS A355872 NAME and FORMULA define Hanna’s series. The uniqueness and existence declarations supply the fixed TrureTuring formalization of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summands for j equal to 0 and 1 are A and −X. In degree zero the latter contributes zero, as required when j equal to 1 is outside the window.",
+      "clause": "bilateral-equation",
+      "conclusion": "Each coefficient of X equals the sum of the coefficients of the summands in that degree, which gives the displayed equality by coefficient extensionality.",
+      "definitions": "X is the formal indeterminate. The natural absolute-value squares represent the integer squares j² and (j−1)² used as nonnegative power-series exponents.",
+      "dependencies": "For an omitted index, j² exceeds N and the factor (−X)^j² forces coefficient N to vanish. Upstream bilateralTerm uses the same product.",
+      "hypotheses": "The coefficient equation is imposed on the fixed zero-constant integer power series, at every degree starting with zero.",
+      "nonvacuity": "The generating_equation declaration at the pinned revision exhibits an integer series meeting the equality for every N.",
+      "quantifiers": "The series identity holds exactly when its coefficients agree for every natural degree N. Its summation index ranges over integers.",
+      "scope_and_credit": "The OEIS heading has exponent (j−1)². FORMULA (1) writes (j+1)², which is the same bilateral identity after changing j to −j.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The window contains precisely j equal to zero when N is zero. For N equal to one, it includes j equal to −1, 0 and 1.",
+      "clause": "coefficient-window",
+      "conclusion": "The finite sum retains the entire coefficient of the bilateral series at degree N and imposes the same equation.",
+      "definitions": "Finset.Icc gives the closed integer interval. The lower endpoint negates the integer cast of N, matching the sign in the manuscript.",
+      "dependencies": "The finite-window encoding uses the integer interval and the degree shift caused by a power of X. It requires no convergence condition.",
+      "hypotheses": "If |j| exceeds N then j² exceeds N, and the other factor has only nonnegative degrees. Hence no omitted term has a coefficient in degree N.",
+      "nonvacuity": "Every such window contains j equal to zero and is defined in each degree. The exhibited generatingSeries satisfies the finite equations throughout.",
+      "quantifiers": "For every natural degree N the finite sum ranges over all integers j from −N to N, with both endpoints included.",
+      "scope_and_credit": "This explicit truncation formalizes Hanna’s bilateral identity coefficientwise. The fixed TrureTuring definition uses the same interval at every degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one, the selected degree is one. At n equal to two it is five. Index zero lies outside the assertion.",
+      "clause": "sequence-index",
+      "conclusion": "The first conjecture applies to the same sequence term at every index because the frozen conclusion selects precisely that coefficient.",
+      "definitions": "The notation [x^(4n−3)]A(x) picks the degree 4n−3 coefficient of A. Lean coeff implements that extraction.",
+      "dependencies": "OEIS FORMULA opens with A(x) as the sum of a(n) times x^(4n−3). Upstream a and generatingSeries give the same coefficient identity, and support_one_mod_four accounts for the stated support.",
+      "hypotheses": "The index bound ensures 4n−3 is at least one, so natural subtraction agrees with the mathematical index on the stated domain.",
+      "nonvacuity": "The domain includes n equal to one. The OEIS example starts with 2x, so the first term is the coefficient 2 in degree one.",
+      "quantifiers": "The coefficient extraction is used for all natural n with 1 ≤ n, matching the manuscript’s positive integers and the OEIS offset of one.",
+      "scope_and_credit": "The degree progression comes from Hanna’s OEIS entry. It is distinct from the odd and even subsequence indices in the two companion conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and gives the coefficient of x, which is 2 in the OEIS example. The conclusion excludes index zero.",
+      "clause": "modulo-four",
+      "conclusion": "The frozen proposition affirms the displayed residue 2 modulo 4, in the prove direction. The OEIS first comment makes the same assertion.",
+      "definitions": "The selected coefficient is an integer. With positive divisor 4, its Euclidean remainder is 2 exactly when it is congruent to 2 modulo 4.",
+      "dependencies": "After generating_unique identifies A, the fixed hanna_conjecture applies with the identical positivity premise. Unfolding a and generatingSeries aligns its coefficient.",
+      "hypotheses": "The claim concerns the series fixed by the two defining premises and all positive indices. Neither parity nor an upper index bound is assumed.",
+      "nonvacuity": "The fixed generating_equation supplies a witness for the series hypotheses. Positive indices are inhabited, beginning with n equal to one.",
+      "quantifiers": "For each series satisfying the hypotheses and every natural n with 1 ≤ n, the frozen proposition asserts the modulo 4 congruence.",
+      "scope_and_credit": "This is Hanna’s first A355872 conjecture. The two modulo 8 conjectures have separate source lines. The later stronger modulo 16 result is credited to Goyal’s update, and the pinned Lean proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d26e941f70381b979758a10b704f3833ceb12e272e7df4ba9667a240b39d39e3",
+  "repository": "lean4human/L4H-20261210-111648-E0C0-oeis-a355872-bilateral-theta-reversion-mod-four",
+  "reviewer_operation": "site-review-JEZoc1vOyEg54kG8-Pl1SSCBFaHB1wTGUygSEdgc14k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README contains the entire first OEIS A355872 conjecture with its bilateral series definition and positive-index coefficient rule. The five anchored clauses cover the ring and constant term, equality at all degrees, exact finite truncation, the OEIS index, and the integer congruence. The OEIS FORMULA expansion gives the zero constant term and the required support, which is also captured by the fixed upstream uniqueness and support declarations. The two parity-restricted modulo 8 conjectures and the later modulo 16 solution have their own source coordinates and are outside the requested proposition.",
+  "source_digest": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e",
+  "target_id": "proposition"
+}
