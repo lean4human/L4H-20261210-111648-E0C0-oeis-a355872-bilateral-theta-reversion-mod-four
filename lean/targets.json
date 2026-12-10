@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111648-E0C0-oeis-a355872-bilateral-theta-reversion-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb Z[[x]]$ be the formal power series with $A(0)=0$ satisfying\n\n$$x=\\sum_{j\\in\\mathbb Z}(-x)^{j^2}A(x)^{(j-1)^2}.$$\n\nFor each positive integer $n$, let $a(n)=[x^{4n-3}]A(x)$, the $n$th term of OEIS A355872. Prove that\n\n$$a(n)\\equiv 2\\pmod 4\\qquad(n\\ge 1).$$",
+          "title": "Hanna’s modulo 4 conjecture for the bilateral theta reversion (OEIS A355872)",
+          "value": "The conjecture gives the same residue modulo $4$ at every positive index of the sequence defined by the bilateral theta identity. Equivalently, each of these coefficients is divisible by $2$ but has exactly one factor of $2$."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb Z[[x]]$ 是满足 $A(0)=0$ 和下列恒等式的形式幂级数。\n\n$$x=\\sum_{j\\in\\mathbb Z}(-x)^{j^2}A(x)^{(j-1)^2}.$$\n\n对每个正整数 $n$，令 $a(n)=[x^{4n-3}]A(x)$，即 OEIS A355872 的第 $n$ 项。证明\n\n$$a(n)\\equiv 2\\pmod 4\\qquad(n\\ge 1).$$",
+          "title": "Hanna 的双边 θ 级数反演模 4 猜想（OEIS A355872）",
+          "value": "该猜想断言，由双边 θ 恒等式定义的数列在每个正下标处模 $4$ 都余 $2$。等价地，每个这样的系数恰含一个因子 $2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A355872, COMMENTS (%C), first conjecture, “Conjecture: a(n) == 2 (mod 4) for n >= 1.” The entry heading gives the bilateral identity and the opening FORMULA line gives the index $4n-3$.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited with the original conjecture in OEIS A355872. The entry’s November 1, 2026 update by Dev D. Goyal records a stronger modulo 16 formula and links his written proof note. TrureTuring proves the complete modulo 4 conjecture for all positive indices in D5.S1.Recurrence.Parity.BilateralThetaReversionModSixteen.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "95ac02ed0b765704dbe36b4176f97adb20cdc9fd",
+        "sha256": "0da1d597abd938c9936beae24be732390e110c6e25c6c5aed3d70c02688ec44e"
+      },
+      "state": "preparing",
+      "target_digest": "f74feffe20e7e35318d05a0098c6f2d98ec55a1cf37ab306ec10d525ffa1bd73"
+    }
+  }
 }
